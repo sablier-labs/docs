@@ -26,7 +26,9 @@ allowance. See the [Allowances](#prerequisite-erc20-allowances) section below fo
 ### Step 1: Go to contract page
 
 Head over to our [deployments](/guides/lockup/deployments) list to pick the contract address you want to interact with.
-In this tutorial, we will create a Lockup stream on Ethereum Sepolia.
+This tutorial uses
+[Lockup v4.0 on Ethereum Sepolia](https://sepolia.etherscan.io/address/0xe61cb9153356419bdaD0A8767c059f92d221a3C4#writeContract).
+The screenshots show an earlier release. Use the addresses and inputs in the text for v4.0.
 
 Once you find the right contract, click on the address to access its explorer's page. Click on the "Contract" tab, and
 then on the "Write Contract" sub-tab.
@@ -124,11 +126,10 @@ from Etherscan to learn how to correctly format input data for Write Contract ta
 
 :::
 
-As an example, in the screenshot below, we are providing input parameters for
-[`createWithTimestampsLL`](/reference/lockup/contracts/contract.SablierBatchLockup#createwithtimestampsll) function in
-[`SablierBatchLockup`](https://sepolia.etherscan.io/address/0x44Fd5d5854833975E5Fc80666a10cF3376C088E0#writeContract)
-contract. As you can see, since `batch` requires a tuple and does not break it down into separate fields, we had to use
-the above method.
+To create the same stream with the
+[Sepolia batch contract](https://sepolia.etherscan.io/address/0xd4ddc49F9D03a48293b5c8d89Cc210Af49d03D72#writeContract),
+open [`createWithTimestampsLL`](/reference/lockup/contracts/contract.SablierBatchLockup#createwithtimestampsll). Enter
+the v4.0 Lockup address in `lockup`, the DAI address in `token`, and the following array in `batch`.
 
 ![Etherscan 08](/img/etherscan-tutorial/08.webp)
 
@@ -329,10 +330,8 @@ Before interacting directly with the Lockup [contracts](/guides/lockup/deploymen
 
 ### Step 1: Go to token page
 
-Pick a token you want to stream, e.g.
-[DAI](https://sepolia.etherscan.io/token/0x68194a729C2450ad26072b3D33ADaCbcef39D574). Using its address, visit the token
-page on Etherscan (in this example, we're using Ethereum Sepolia):
-`https://sepolia.etherscan.io/token/<INSERT-TOKEN-ADDRESS>`
+Open the Etherscan page for the token you want to stream. For this example, use
+[Sepolia DAI](https://sepolia.etherscan.io/token/0x776b6fC2eD15D6Bb5Fc32e0c89DE68683118c62A).
 
 :::info
 
@@ -347,9 +346,7 @@ token list dialog or find an existing stream with that token and click on the ic
 
 Next, look for the "Contract" tab and the "Write Contract" sub-tab.
 
-You'll see a list of methods that can be called for that token. Pick the `approve` method (e.g.
-[DAI's approve](https://sepolia.etherscan.io/token/0x68194a729C2450ad26072b3D33ADaCbcef39D574#writeContract#F1)). Most
-ERC-20 approve methods will contain two fields:
+Select `approve` on the token contract. It takes two inputs.
 
 1. The spender
 2. The amount
@@ -364,8 +361,8 @@ use a proxy pattern. For these, you have to use the "Write as Proxy" tab.
 
 ### Step 3: Send transaction
 
-For the purpose of creating a **LockupLinear** stream with Lockup, the spender will be the
-[SablierLockup](/guides/lockup/deployments) contract.
+For a direct call, approve the [SablierLockup](/guides/lockup/deployments) contract as the spender, as shown below. For
+a batch, approve the SablierBatchLockup contract for the sum of the deposits.
 
 As for the amount, you'll have to pad it with the right number of decimals. For DAI, that's 18 decimals, so a value of
 `100` will turn into `100 * 1e18` (100 followed by 18 zeroes). For USDC, that's 6 decimals, so a value of `100` will
@@ -374,8 +371,8 @@ creating the stream.
 
 ```json
 {
-  "spender": "0x6b0307b4338f2963A62106028E3B074C2c0510DA",
-  "amount": 100000000000000000000
+  "spender": "0xe61cb9153356419bdaD0A8767c059f92d221a3C4",
+  "amount": "100000000000000000000"
 }
 ```
 
