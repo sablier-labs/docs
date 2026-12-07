@@ -192,8 +192,8 @@ This flag cannot be changed later.
 
 #### Timestamps
 
-Enter the stream's start and end times in that order, both as [Unix timestamps](https://www.unixtimestamp.com/) in
-**seconds**.
+Enter the stream's start and end times in that order, both as Unix timestamps in **seconds**. Use
+[Aarrange's epoch converter](https://aarrange.com/epoch-converter) to convert your UTC dates to seconds.
 
 #### Shape
 
