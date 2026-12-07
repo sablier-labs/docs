@@ -45,20 +45,20 @@ We will now proceed to create our first stream. Let's go with the following para
 
 - a Lockup Linear stream
 - and a deposit of 100 DAI
-- starting Jan 1, 2026
-- ending Jan 1, 2027
-- with cliff until Jan 24, 2026 and cliff amount of 2 DAI
+- starting Jan 1, 2026 at 10:00 UTC
+- ending Jan 1, 2027 at 10:00 UTC
+- with 2 DAI unlocking at the cliff on Jan 24, 2026 at 13:33:20 UTC
 - no token unlock at start time
 - cancelable
-- and transferrable
+- and transferable
 
 As the start and end date are fixed, we'll be using the
-[`createwithtimestampsLL`](/reference/lockup/contracts/interfaces/interface.ISablierLockupLinear#createwithtimestampsll)
+[`createWithTimestampsLL`](/reference/lockup/contracts/interfaces/interface.ISablierLockupLinear#createwithtimestampsll)
 method. Please note that using
-[`createwithdurationsLL`](/reference/lockup/contracts/interfaces/interface.ISablierLockupLinear#createwithdurationsll)
+[`createWithDurationsLL`](/reference/lockup/contracts/interfaces/interface.ISablierLockupLinear#createwithdurationsll)
 is also possible if you specify durations instead of the timestamps.
 
-Open the **"createwithtimestampsLL"** method, and start filling in the stream details:
+Open `createWithTimestampsLL` and fill in the stream details.
 
 :::note
 
@@ -73,7 +73,7 @@ transaction. For this example, we will not be attaching any value and therefore 
 {
   "sender": "0xb1bEF51ebCA01EB12001a639bDBbFF6eEcA12B9F",
   "recipient": "0xf26994E6Af0b95cCa8DFA22A0BC25E1f38a54C42",
-  "depositAmount": 100000000000000000000,
+  "depositAmount": "100000000000000000000",
   "token": "0x776b6fC2eD15D6Bb5Fc32e0c89DE68683118c62A",
   "cancelable": true,
   "transferable": true,
@@ -85,24 +85,31 @@ transaction. For this example, we will not be attaching any value and therefore 
 }
 ```
 
-If the Etherscan UI does not break down the inputs into separate fields (like in the screenshot above), you will have to
-provide it like this:
+If Etherscan shows a single field for the `params` tuple, paste this array into that field.
 
 ```json
 [
   "0xb1bEF51ebCA01EB12001a639bDBbFF6eEcA12B9F",
   "0xf26994E6Af0b95cCa8DFA22A0BC25E1f38a54C42",
-  100000000000000000000,
+  "100000000000000000000",
   "0x776b6fC2eD15D6Bb5Fc32e0c89DE68683118c62A",
-  false,
   true,
-  [1737936000, 1769472000],
-  "",
-  ["0", "2000000000000000000"],
-  1,
-  1738195200
+  true,
+  [1767261600, 1798797600],
+  ""
 ]
 ```
+
+Enter the remaining arguments in their own fields.
+
+| Field           | Value                          |
+| :-------------- | :----------------------------- |
+| `unlockAmounts` | `["0", "2000000000000000000"]` |
+| `granularity`   | `1`                            |
+| `cliffTime`     | `1769261600`                   |
+
+Before signing, check the start, end, and cliff times in UTC with a
+[Unix timestamp converter](https://www.unixtimestamp.com/).
 
 :::tip
 
@@ -156,9 +163,8 @@ The address you want to stream tokens to. The owner of this address is the strea
 
 #### Deposit Amount
 
-This is the deposit amount of tokens available to be streamed, **DECIMALS INCLUDED**. If the token has 18 decimals, for
-example, you will need to add eighteen zeros after the amount. Let's say you want to stream 20,000 DAI like in this
-example, you will need to fill in `20000000000000000000000`.
+Enter the deposit in the token's smallest unit. DAI has 18 decimals, so enter `100000000000000000000` for the 100 DAI
+deposit in this example.
 
 #### Token
 
@@ -184,8 +190,7 @@ This flag cannot be changed later.
 
 #### Timestamps
 
-The `timestamps` field contains the start time, and the end time of the stream, in this order. The values should be UNIX
-timestamps (represented in **seconds**). You can find a Unix timestamp converter [here](https://www.unixtimestamp.com/).
+Enter the stream's start and end times in that order, both as Unix timestamps in **seconds**.
 
 #### Shape
 
