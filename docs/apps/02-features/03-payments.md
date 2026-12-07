@@ -36,9 +36,9 @@ only one transaction.
 
 You can specify custom amounts for each stream, or top up all streams with the same amount.
 
-|                                                                      |
-| -------------------------------------------------------------------- |
-| ![Top up multiple streams](/screenshots/topup-multiple-streams.webp) |
+|                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| <video aria-label="Top up multiple streams" autoplay loop muted playsinline width="100%" src="/screenshots/topup-multiple-streams.mp4"></video> |
 
 ### Preview any stream
 
@@ -54,9 +54,9 @@ anyone really to increase transparency of your day to day token distribution.
 Create a unique URL to easily search the selected group of streams. Use this URL or share it with your partners to top
 up the streams at a later time.
 
-|                                                               |
-| ------------------------------------------------------------- |
-| ![URL for batch streams](/screenshots/batch-streams-url.webp) |
+|                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------- |
+| <video aria-label="URL for batch streams" autoplay loop muted playsinline width="100%" src="/screenshots/batch-streams-url.mp4"></video> |
 
 ### NFT representation
 
