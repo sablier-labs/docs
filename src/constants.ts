@@ -18,7 +18,7 @@ export const Links = {
   APP: "https://app.sablier.com",
   BLOG: "https://blog.sablier.com",
   DISCORD: "https://discord.gg/bSwRCwWRsT",
-  EXAMPLE: "https://app.sablier.com/vesting/stream/LL-1-273/",
+  EXAMPLE: "https://app.sablier.com/vesting/stream/LL-1-273",
   GitHub: {
     AIRDROPS: `${EVM_MONOREPO}/blob/main/airdrops`,
     BENCHMARKS: `${EVM_MONOREPO}/blob/main/misc/benchmarks`,
