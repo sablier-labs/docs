@@ -5,7 +5,7 @@
 .docusaurus
 build
 node_modules
-screenshots
+/screenshots
 src/autogen/**/*.mdx
 
 # files
